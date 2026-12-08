@@ -266,6 +266,8 @@ main{min-width:0;padding:22px 28px 60px}
 .note{padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:13.5px}
 .dwa{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .dwa .wa{border-radius:0;min-height:320px}
+.in.oth{margin-top:8px;animation:othIn .25s var(--ease)}
+@keyframes othIn{from{opacity:0;transform:translateY(-4px)}}
 .qd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--amberS);color:var(--amber);font-family:"IBM Plex Mono";font-size:10.5px;font-weight:600;vertical-align:1px}
 .reply{display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
 .reply .seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);max-width:100%}
@@ -1172,18 +1174,26 @@ $('#addBtn').onclick=()=>{
   const sel=new Set();let src='Phone call',area='';
   modal(MH('New enquiry','For calls, walk-ins and WhatsApps that didn\'t come through the website.')+`<div class="mb">
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="fld"><label for="aN">Name</label><input class="in" id="aN"></div><div class="fld"><label for="aP">Mobile</label><input class="in" id="aP" inputmode="tel"></div></div>
-   <div class="fld"><label>Area</label><div class="opts" id="aA">${AREAS.map(a=>`<button class="opt" data-v="${a}">${a}</button>`).join('')}</div></div>
-   <div class="fld"><label>What they need</label><div class="opts" id="aS">${SVCS.map(a=>`<button class="opt" data-v="${a}">${a}</button>`).join('')}</div></div>
-   <div class="fld"><label>Came in via</label><div class="opts" id="aV">${['Phone call','WhatsApp','Walk-in','Referral'].map((a,i)=>`<button class="opt${!i?' on':''}" data-v="${a}">${a}</button>`).join('')}</div></div>
+   <div class="fld"><label>Area</label><div class="opts" id="aA">${[...AREAS,'Other'].map(a=>`<button class="opt" data-v="${a}">${a}</button>`).join('')}</div>
+     <input class="in oth" id="aAO" placeholder="Which suburb?" hidden></div>
+   <div class="fld"><label>What they need</label><div class="opts" id="aS">${[...SVCS,'Other'].map(a=>`<button class="opt" data-v="${a}">${a}</button>`).join('')}</div>
+     <input class="in oth" id="aSO" placeholder="What do they need? e.g. Driveway paving around the gate" hidden></div>
+   <div class="fld"><label>Came in via</label><div class="opts" id="aV">${['Phone call','WhatsApp','Walk-in','Referral','Other'].map((a,i)=>`<button class="opt${!i?' on':''}" data-v="${a}">${a}</button>`).join('')}</div>
+     <input class="in oth" id="aVO" placeholder="How did they find you? e.g. Facebook, signboard on site" hidden></div>
    <div class="fld"><label for="aT">Notes</label><textarea class="in" id="aT"></textarea></div><div class="merr" id="mErr"></div></div>`+MF('Add enquiry'),()=>{
      const n=$('#aN').value.trim();if(n.length<2){$('#mErr').textContent='Add a name.';return false}
+     const oth=(id,msg)=>{const v=$(id).value.trim();if(!v){$('#mErr').textContent=msg;$(id).focus()}return v};
      if(!area){$('#mErr').textContent='Choose an area.';return false}
+     let sub=area;if(area==='Other'&&!(sub=oth('#aAO','Type the suburb.')))return false;
      if(!sel.size){$('#mErr').textContent='Choose at least one service.';return false}
-     const l=newLead({name:n,phone:$('#aP').value.trim(),suburb:area,services:[...sel],notes:$('#aT').value.trim(),source:src,ptype:'Home'},now());l.seen=true;l.fresh=true;
+     const svcs=[...sel].filter(s=>s!=='Other');if(sel.has('Other')){const t=oth('#aSO','Say what they need in a few words.');if(!t)return false;svcs.push(t.replace(/^./,x=>x.toUpperCase()))}
+     let via=src;if(src==='Other'&&!(via=oth('#aVO','Say how they found you.')))return false;
+     const l=newLead({name:n,phone:$('#aP').value.trim(),suburb:sub,services:svcs,notes:$('#aT').value.trim(),source:via,ptype:'Home'},now());l.seen=true;l.fresh=true;
      commit(`<svg class="i"><use href="#i-plus"/></svg>${esc(n)} added · thank-you WhatsApp sent`);setTimeout(()=>{l.fresh=false},3500);
    });
-  $('#aS').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;sel.has(o.dataset.v)?sel.delete(o.dataset.v):sel.add(o.dataset.v);o.classList.toggle('on')};
-  optGroup($('#aA'),v=>area=v);optGroup($('#aV'),v=>src=v);
+  const showO=(id,on)=>{const i=$(id);i.hidden=!on;if(on)i.focus();$('#mErr').textContent=''};
+  $('#aS').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;sel.has(o.dataset.v)?sel.delete(o.dataset.v):sel.add(o.dataset.v);o.classList.toggle('on');if(o.dataset.v==='Other')showO('#aSO',sel.has('Other'))};
+  optGroup($('#aA'),v=>{area=v;showO('#aAO',v==='Other')});optGroup($('#aV'),v=>{src=v;showO('#aVO',v==='Other')});
 };
 
 /* ---------- demo clock ---------- */
