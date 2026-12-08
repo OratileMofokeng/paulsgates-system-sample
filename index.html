@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quote Follow-up System · Sample for Paul's Gates</title>
+<meta name="description" content="A free sample by ISO Ltd for Security Solutions by Paul's Gates: a Plan My Job quote planner for paulsgates.co.za, automatic WhatsApp quote follow-ups, one pipeline and review requests after every install.">
+<meta property="og:title" content="Quote follow-up system for Paul's Gates (sample)">
+<meta property="og:description" content="Plan My Job for customers, automatic WhatsApp follow-ups for every quote, and one pipeline from enquiry to install. A free sample by ISO Ltd.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://oratilemofokeng.github.io/paulsgates-system-sample/og.jpg">
+<meta name="theme-color" content="#0d110f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d110f; --night2:#141a17; --steel:#232b27; --line:rgba(255,255,255,.09);
+  --ink:#eef2ee; --mute:#9aa69f; --green:#2fb35a; --green2:#22964a; --amber:#f2c230; --wa:#25d366;
+  --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+  --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
+  --paper:#f6f8f5; --pink:#0f1712; --pmute:#5d6a62; --pline:rgba(15,23,18,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Sora,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08}
+.mono{font-family:"IBM Plex Mono",monospace}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- intro: the gate opens ---------- */
+.intro{position:fixed;inset:0;z-index:300;display:flex;pointer-events:none}
+.leaf{flex:1;background:
+   repeating-linear-gradient(90deg,#1b221e 0 14px,#0b0f0d 14px 30px);
+   border-top:10px solid #222a26;border-bottom:10px solid #222a26;transition:transform 1.25s var(--ease)}
+.leaf.l{transform:translateX(0)} .leaf.r{transform:translateX(0)}
+.intro.open .leaf.l{transform:translateX(-101%)} .intro.open .leaf.r{transform:translateX(101%)}
+.intro .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .4s}
+.intro.open .badge{opacity:0}
+.intro .dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.intro .dots i{width:14px;height:14px;border-radius:50%;display:block;animation:pop .6s var(--ease) both}
+.intro .dots i:nth-child(1){background:var(--green)} .intro .dots i:nth-child(2){background:#000;box-shadow:0 0 0 1px #3a443e;animation-delay:.08s} .intro .dots i:nth-child(3){background:var(--amber);animation-delay:.16s}
+.intro .badge p{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.intro.gone{display:none}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* ---------- nav ---------- */
+nav.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,100% - 24px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;
+  background:rgba(13,17,15,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora;font-weight:600;font-size:15px;white-space:nowrap}
+.brand .d{display:flex;gap:4px}.brand .d i{width:9px;height:9px;border-radius:50%;display:block}
+.brand .d i:nth-child(1){background:var(--green)}.brand .d i:nth-child(2){background:#000;box-shadow:0 0 0 1px #46504a}.brand .d i:nth-child(3){background:var(--amber)}
+.brand small{font-family:"IBM Plex Mono";font-weight:400;font-size:11px;color:var(--mute);letter-spacing:.06em}
+.navbtns{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;transition:transform .25s var(--ease),background .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:var(--green);color:#04140a;box-shadow:0 10px 30px -10px rgba(47,179,90,.7)}
+.btn.g:hover{background:#38c766}
+.btn.o{background:var(--glass);border:1px solid var(--line)}
+.btn.o:hover{background:var(--glass2)}
+.btn.sm{padding:9px 15px;font-size:13.5px}
+.btn svg{width:17px;height:17px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:120px 0 150px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 78% 20%,rgba(47,179,90,.16),transparent 60%),
+  radial-gradient(600px 400px at 10% 90%,rgba(242,194,48,.08),transparent 60%)}
+.hero .grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(242,194,48,.6);animation:led 1.6s infinite}
+@keyframes led{70%{box-shadow:0 0 0 9px rgba(242,194,48,0)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}
+.hero h1{font-size:clamp(40px,6.4vw,82px);margin-bottom:24px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.hero h1 .w span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.ready .hero h1 .w span{transform:none}
+.settled .hero h1 .w{overflow:visible}
+.settled .hero h1 .w span{transition:none;transform:none}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#c5cec8;max-width:560px;margin-bottom:34px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:22px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.note svg{width:15px;height:15px;flex:none}
+
+/* live feed card */
+.feed{position:relative;border-radius:28px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.feed header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mute)}
+.feed header b{color:var(--ink);font-family:Sora;font-weight:600;font-size:15px}
+.pill{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(242,194,48,.4);color:var(--amber)}
+.stream{display:flex;flex-direction:column;gap:10px;height:372px;overflow:hidden;mask-image:linear-gradient(transparent,#000 14%,#000)}
+.stream .ev{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--line);animation:evin .6s var(--ease) both}
+@keyframes evin{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.ev .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+.ev .ic svg{width:17px;height:17px}
+.ev h5{font-family:Manrope;font-weight:700;font-size:14px;letter-spacing:0}
+.ev p{font-size:12.5px;color:var(--mute);line-height:1.45}
+.ev time{margin-left:auto;font-family:"IBM Plex Mono";font-size:11px;color:var(--mute);white-space:nowrap}
+
+/* the sliding gate across the hero bottom */
+.gatebar{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.gatebar .track{position:absolute;left:0;right:0;bottom:16px;height:4px;background:#2b3430}
+.gatebar .gate{position:absolute;bottom:20px;left:-6%;width:72%;height:92px;will-change:transform;
+  background:repeating-linear-gradient(90deg,#26302b 0 7px,transparent 7px 26px);
+  border-top:6px solid #2c3631;border-bottom:6px solid #2c3631}
+.gatebar .motor{position:absolute;bottom:20px;right:4%;width:46px;height:40px;border-radius:6px;background:#1c2420;border:1px solid #323c37}
+.gatebar .motor i{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--amber);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.gatebar .post{position:absolute;bottom:16px;width:14px;height:110px;background:#1f2723;border:1px solid #2f3934}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:120px 0}
+.kicker{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+h2{font-size:clamp(32px,4.4vw,56px)}
+.sub{color:#b7c1bb;max-width:620px;margin-top:18px;font-size:17px}
+
+/* statement fill */
+.statement{padding:140px 0 120px}
+.statement p{font-family:Sora;font-weight:500;font-size:clamp(26px,3.6vw,46px);line-height:1.22;letter-spacing:-.02em;max-width:1000px}
+.statement p span{color:rgba(238,242,238,.16);transition:color .25s}
+.statement p span.on{color:var(--ink)}
+.statement p span.hl.on{color:var(--amber)}
+
+/* stages */
+.stages{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start;margin-top:60px}
+.stagelist{position:sticky;top:110px;display:flex;flex-direction:column;gap:6px}
+.stagelist button{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid transparent;transition:.3s var(--ease)}
+.stagelist button .n{font-family:"IBM Plex Mono";font-size:12px;color:var(--mute);width:26px}
+.stagelist button b{font-family:Sora;font-weight:600;font-size:19px;color:#7d8a83;transition:color .3s}
+.stagelist button.on{background:var(--glass);border-color:var(--line)}
+.stagelist button.on b{color:var(--ink)}
+.stagelist button.on .n{color:var(--green)}
+.stagelist .bar{height:3px;border-radius:3px;background:var(--line);margin:14px 18px 0;overflow:hidden}
+.stagelist .bar i{display:block;height:100%;width:20%;background:var(--green);transition:width .5s var(--ease)}
+.stagecards{display:flex;flex-direction:column;gap:22px}
+.scard{border-radius:var(--r);padding:30px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;gap:14px}
+.scard h3{font-size:26px}
+.scard p{color:#b9c3bd}
+.scard ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.scard li{display:flex;gap:10px;font-size:15px;color:#d5dcd7}
+.scard li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--green);margin-top:9px;flex:none}
+.scard .tag{align-self:flex-start;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(47,179,90,.12);color:#7fdc9c}
+
+/* sequence */
+.seq{display:grid;grid-template-columns:1fr 380px;gap:48px;margin-top:60px;align-items:start}
+.timeline{position:relative;display:flex;flex-direction:column;gap:12px}
+.tstep{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:start;padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;transition:.3s var(--ease);text-align:left;width:100%}
+.tstep:hover{background:rgba(255,255,255,.06)}
+.tstep.on{border-color:rgba(47,179,90,.5);background:rgba(47,179,90,.07)}
+.tstep .when{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--amber);padding-top:2px}
+.tstep h4{font-family:Manrope;font-weight:700;font-size:16px;letter-spacing:0;margin-bottom:3px}
+.tstep p{font-size:14px;color:var(--mute)}
+.phone{position:sticky;top:100px;border-radius:40px;padding:12px;background:#050706;border:1px solid #2a332e;box-shadow:0 50px 90px -30px rgba(0,0,0,.8)}
+.phone .scr{border-radius:30px;overflow:hidden;background:#0b141a;height:560px;display:flex;flex-direction:column}
+.phone .wahead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#1f2c33}
+.phone .av{width:36px;height:36px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:800;color:#04140a;font-size:13px}
+.phone .wahead b{font-size:14.5px;display:block;line-height:1.2}
+.phone .wahead small{font-size:11.5px;color:#8ea3ad}
+.chat{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;background:#0b141a radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/18px 18px}
+.bub{max-width:86%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.45;position:relative;animation:evin .45s var(--ease) both}
+.bub.out{align-self:flex-end;background:#005c4b;border-top-right-radius:3px}
+.bub.in{align-self:flex-start;background:#202c33;border-top-left-radius:3px;color:#e9edef;width:auto;padding:8px 11px 6px;border:0;font-size:13.5px}
+.mini .bub.in{font-size:12px}
+.bub .t{display:block;text-align:right;font-size:10.5px;color:rgba(255,255,255,.55);margin-top:3px}
+.bub.sys{align-self:center;background:#182229;color:#8ea3ad;font-size:11.5px;border-radius:8px;padding:5px 10px}
+.bub a{color:#53bdeb}
+
+/* works with site */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.fitcard{border-radius:var(--r);padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.fitcard.main{background:linear-gradient(160deg,rgba(47,179,90,.16),rgba(47,179,90,.03));border-color:rgba(47,179,90,.35)}
+.fitcard h3{font-size:24px;margin:10px 0 12px}
+.fitcard p{color:#b9c3bd;font-size:15.5px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.flow span{font-size:13px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.flow i{color:var(--green);font-style:normal}
+.badge2{display:inline-block;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+/* final */
+.final{text-align:center;padding:140px 0}
+.final h2{max-width:820px;margin-inline:auto}
+.final .ctas{justify-content:center;margin-top:34px}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--ink);font-weight:700}
+
+/* ---------- QUOTE PLANNER (light, fits their site) ---------- */
+.qp{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.qp.show{display:flex}
+.qp .scrim{position:absolute;inset:0;background:rgba(5,8,6,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;width:min(860px,100%);max-height:calc(100svh - 40px);display:flex;flex-direction:column;border-radius:28px;color:var(--pink);
+  background:rgba(250,252,249,.94);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 40px 120px -20px rgba(0,0,0,.6);animation:rise .5s var(--ease) both;overflow:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.sheet .hd{padding:20px 24px 14px;border-bottom:1px solid var(--pline);display:flex;align-items:center;gap:14px}
+.sheet .hd .t{flex:1}
+.sheet .hd h3{font-size:20px;letter-spacing:-.02em}
+.sheet .hd small{font-size:12.5px;color:var(--pmute)}
+.x{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(15,23,18,.06);transition:.2s}
+.x:hover{background:rgba(15,23,18,.12)}
+.x svg{width:18px;height:18px}
+.prog{display:flex;gap:6px;padding:0 24px 14px}
+.prog i{flex:1;height:4px;border-radius:4px;background:rgba(15,23,18,.09);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.prog i.on::after{transform:scaleX(1)}
+.body{padding:22px 24px;overflow-y:auto;flex:1}
+.step{display:none;animation:stepin .45s var(--ease) both}
+.step.on{display:block}
+@keyframes stepin{from{opacity:0;transform:translateX(16px)}}
+.q{font-family:Sora;font-weight:600;font-size:16px;margin:4px 0 12px;letter-spacing:-.01em}
+.q small{font-family:Manrope;font-weight:500;color:var(--pmute);font-size:13px;margin-left:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.opt{padding:10px 15px;border-radius:12px;border:1.5px solid var(--pline);background:#fff;font-weight:600;font-size:14px;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+.opt:hover{border-color:rgba(47,179,90,.5)}
+.opt.on{border-color:var(--green);background:rgba(47,179,90,.1);color:#0b5a26}
+.opt .box{width:16px;height:16px;border-radius:4px;border:1.5px solid #a9b4ad;display:grid;place-items:center;transition:.18s;flex:none}
+.opt.on .box{background:var(--green);border-color:var(--green)}
+.opt .box svg{width:11px;height:11px;opacity:0;color:#fff}
+.opt.on .box svg{opacity:1}
+.count{font-family:"IBM Plex Mono";font-size:12px;color:var(--green2);margin-left:6px}
+
+/* property map */
+.map{position:relative;border-radius:20px;background:linear-gradient(#e8f1ec,#f4f7f3 70%);border:1px solid var(--pline);margin-bottom:10px}
+.map svg{display:block;width:100%;height:auto;border-radius:20px}
+.hs{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--green);color:var(--green2);font-family:"IBM Plex Mono";font-size:12px;font-weight:500;box-shadow:0 6px 16px -4px rgba(0,0,0,.3);transition:.2s var(--ease)}
+.hs::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(47,179,90,.45);animation:ring 2s infinite}
+@keyframes ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.35);opacity:0}}
+.hs:hover{transform:translate(-50%,-50%) scale(1.12)}
+.hs.on{background:var(--green);color:#fff}
+.hs.on::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid #fff}
+.pop{position:absolute;z-index:5;width:250px;padding:14px;border-radius:16px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 50px -12px rgba(0,0,0,.35);animation:rise .3s var(--ease) both}
+.pop h5{font-family:Sora;font-size:14.5px;margin-bottom:3px}
+.pop p{font-size:12.5px;color:var(--pmute);margin-bottom:10px;line-height:1.45}
+.pop .opt{width:100%;margin-bottom:6px;font-size:13.5px;padding:9px 12px;text-align:left}
+.maphint{font-size:12.5px;color:var(--pmute);margin-bottom:20px;display:flex;gap:6px;align-items:center}
+.other{display:none;margin:-10px 0 20px}
+.other.show{display:block}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.fld label{font-weight:700;font-size:13.5px}
+.fld label small{font-weight:500;color:var(--pmute)}
+.in{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--pline);background:#fff;font:inherit;font-size:15px;color:var(--pink);transition:.2s}
+.in:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(47,179,90,.15)}
+textarea.in{min-height:84px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meas{border:1px solid var(--pline);border-radius:18px;padding:18px;margin-bottom:14px;background:#fff}
+.meas h5{font-family:Sora;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.meas h5 i{width:8px;height:8px;border-radius:2px;background:var(--green)}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--green)}
+.range output{font-family:"IBM Plex Mono";font-weight:500;min-width:82px;text-align:right;font-size:15px}
+.gw{height:54px;margin:10px 0 2px;border-radius:10px;background:#eef3ef;position:relative;overflow:hidden}
+.gw .g{position:absolute;left:8px;top:8px;bottom:8px;background:repeating-linear-gradient(90deg,#2d3631 0 4px,transparent 4px 13px);border-top:4px solid #2d3631;border-bottom:4px solid #2d3631;transition:width .2s}
+.gw .lbl{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--pmute)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--pline);border-radius:12px;background:#fff;overflow:hidden}
+.stepper button{width:42px;height:42px;font-size:20px;font-weight:600}
+.stepper button:hover{background:rgba(47,179,90,.1)}
+.stepper span{min-width:44px;text-align:center;font-family:"IBM Plex Mono";font-weight:500}
+.drop{border:2px dashed rgba(47,179,90,.45);border-radius:18px;padding:20px;text-align:center;background:rgba(47,179,90,.04);cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{background:rgba(47,179,90,.1)}
+.drop b{display:block;font-family:Sora;font-size:15px}
+.drop small{color:var(--pmute);font-size:12.5px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.thumbs div{position:relative;width:78px;height:78px;border-radius:12px;overflow:hidden;background:#dde5df}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.day{flex:none;width:66px;padding:10px 0;border-radius:14px;border:1.5px solid var(--pline);background:#fff;text-align:center;transition:.18s}
+.day small{display:block;font-size:11px;color:var(--pmute);text-transform:uppercase;letter-spacing:.06em}
+.day b{font-family:Sora;font-size:20px;display:block;line-height:1.2}
+.day.on{border-color:var(--green);background:rgba(47,179,90,.1)}
+.info{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(242,194,48,.14);font-size:13px;color:#5b4a0c;margin-bottom:18px}
+.info svg{width:17px;height:17px;flex:none;margin-top:1px}
+.err{color:#b4261b;font-size:13px;font-weight:600;min-height:18px;margin-top:4px}
+.ft{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--pline);background:rgba(255,255,255,.6)}
+.ft .sp{flex:1;font-size:13px;color:var(--pmute)}
+.pbtn{padding:12px 22px;border-radius:999px;font-weight:700;font-size:14.5px;transition:.2s}
+.pbtn.g{background:var(--green);color:#fff}
+.pbtn.g:hover{background:var(--green2)}
+.pbtn.o{background:rgba(15,23,18,.06)}
+.pbtn.o:hover{background:rgba(15,23,18,.11)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* done */
+.done{display:grid;grid-template-columns:1fr 290px;gap:26px;align-items:start}
+.tick{width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin-bottom:14px;animation:pop .5s var(--ease) both}
+.tick svg{width:28px;height:28px;color:#fff}
+.done h3{font-size:26px;margin-bottom:6px}
+.ref{display:inline-block;font-family:"IBM Plex Mono";background:rgba(15,23,18,.06);padding:4px 10px;border-radius:8px;margin:6px 0 18px}
+.next{list-style:none;display:flex;flex-direction:column;gap:12px}
+.next li{display:flex;gap:12px;font-size:14.5px}
+.next li b{width:26px;height:26px;border-radius:50%;background:rgba(47,179,90,.14);color:var(--green2);display:grid;place-items:center;font-size:12.5px;flex:none;font-family:"IBM Plex Mono"}
+.mini{border-radius:26px;padding:8px;background:#050706}
+.mini .scr{border-radius:20px;overflow:hidden;background:#0b141a;color:#e9edef}
+.mini .wahead{padding:10px 12px;background:#1f2c33;font-size:12.5px;display:flex;gap:8px;align-items:center}
+.mini .wahead i{width:26px;height:26px;border-radius:50%;background:var(--green);display:block}
+.mini .chat{padding:10px;min-height:250px}
+.mini .bub{font-size:12px;max-width:94%}
+.mini .lab{font-size:11px;color:#8ea3ad;text-align:center;padding:6px 0 2px;font-family:"IBM Plex Mono"}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:400;padding:12px 18px;border-radius:14px;background:rgba(20,26,23,.92);color:#fff;font-size:14px;font-weight:600;transition:.35s var(--ease);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+.hero .grid>*,.stages>*,.seq>*,.fit>*,.done>*{min-width:0}
+@media (max-width:960px){
+  .hero .grid,.stages,.seq,.fit{grid-template-columns:1fr}
+  .stagelist{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .stagelist button{flex:none;padding:10px 14px}
+  .stagelist button b{font-size:15px}
+  .stagelist .bar{display:none}
+  .phone{position:relative;top:0;max-width:380px;margin-inline:auto}
+  .done{grid-template-columns:1fr}
+  .stream{height:300px}
+}
+@media (max-width:640px){
+  section{padding:84px 0}
+  .navbtns .btn.o{display:none}
+  .brand small{display:none}
+  .hero{padding:110px 0 140px}
+  .tstep{grid-template-columns:1fr;gap:6px}
+  .qp{padding:0;align-items:flex-end}
+  .sheet{border-radius:24px 24px 0 0;max-height:94svh}
+  .grid2{grid-template-columns:1fr}
+  .body{padding:18px 16px}
+  .sheet .hd{padding:16px 16px 12px}.prog{padding:0 16px 12px}.ft{padding:12px 16px}
+  .ft .sp{display:none}
+  .pop{width:220px}
+  .hs{width:26px;height:26px;font-size:11px}
+  .scard{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .hero h1 .w span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="leaf l"></div><div class="leaf r"></div>
+  <div class="badge"><div class="dots"><i></i><i></i><i></i></div><p>Sample for Paul's Gates</p></div>
+</div>
+
+<nav class="top" aria-label="Main">
+  <div class="brand"><span class="d"><i></i><i></i><i></i></span>Paul's Gates <small>· quote follow-up system</small></div>
+  <div class="navbtns">
+    <button class="btn o sm" data-open-planner>Try Plan My Job</button>
+    <a class="btn g sm" href="dashboard.html">Owner dashboard</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow"><b></b>Free sample by ISO Ltd for Graham and Paul</div>
+      <h1 id="h1">Every quote, followed all the way <em>to the gate.</em></h1>
+      <p class="lead">Your customers plan their job in about a minute, with photos and rough sizes. It lands on your WhatsApp and in one pipeline, and every quote you send gets a friendly follow-up until it's a yes or a no. After the install, the system asks for the Google review.</p>
+      <div class="ctas">
+        <button class="btn g" data-open-planner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21h18M5 21V10m14 11V10M9 21v-8m6 8v-8M3 10h18"/></svg>Try it as a customer</button>
+        <a class="btn o" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>See your side</a>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Everything here runs in your browser. Names and jobs in the demo are sample data.</div>
+    </div>
+    <aside class="feed" aria-label="Sample activity feed">
+      <header><b>Today at the office</b><span class="pill">Sample data</span></header>
+      <div class="stream" id="stream"></div>
+    </aside>
+  </div>
+  <div class="gatebar" aria-hidden="true">
+    <div class="track"></div>
+    <div class="post" style="left:73%"></div>
+    <div class="gate" id="heroGate"></div>
+    <div class="motor"><i></i></div>
+  </div>
+</header>
+
+<section class="statement">
+  <div class="wrap">
+    <div class="kicker">Where jobs slip away</div>
+    <p id="statement">You walk the property, measure twice and send a careful quote. Then life gets busy on both sides. The client means to reply, the quote sits in their inbox, and the job quietly goes to <span class="hl">whoever followed up first.</span></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>One flow, from the first message to the review.</h2>
+    <p class="sub">Built around how you already work: you look before you quote, the quote is in writing, and nothing starts until the client approves it.</p>
+    <div class="stages">
+      <div>
+        <div class="stagelist" id="stagelist">
+          <button class="on" data-s="0"><span class="n">01</span><b>Enquiry</b></button>
+          <button data-s="1"><span class="n">02</span><b>Site visit</b></button>
+          <button data-s="2"><span class="n">03</span><b>Quote sent</b></button>
+          <button data-s="3"><span class="n">04</span><b>Follow-up</b></button>
+          <button data-s="4"><span class="n">05</span><b>Installed and reviewed</b></button>
+          <div class="bar"><i id="stagebar"></i></div>
+        </div>
+      </div>
+      <div class="stagecards" id="stagecards">
+        <article class="scard" data-s="0">
+          <span class="tag">Customer side</span>
+          <h3>A customer plans the job on your site</h3>
+          <p>A "Plan my job" button on paulsgates.co.za opens a short planner. They tap the parts of their property they're worried about, from the driveway gate to the dark back corner, and add photos and rough sizes.</p>
+          <ul><li>Gate width, fence length, number of cameras, how urgent it is</li><li>Suburb and a preferred day for the site visit</li><li>The enquiry pings your WhatsApp and lands in the pipeline with a reference number</li><li>The customer gets an instant WhatsApp so they know you've got it</li></ul>
+        </article>
+        <article class="scard" data-s="1">
+          <span class="tag">Your side</span>
+          <h3>Book the site visit in two taps</h3>
+          <p>Pick a day and time in the week view, and the customer gets a WhatsApp confirmation with the date. The day before, a reminder goes out automatically so nobody's left waiting at an empty gate.</p>
+          <ul><li>Week calendar of every visit, Monday to Friday, in office hours</li><li>Photos and sizes are on the job card before you arrive</li><li>Reschedule by dragging, and the customer is told</li></ul>
+        </article>
+        <article class="scard" data-s="2">
+          <span class="tag">Your side</span>
+          <h3>Send the quote, start the clock</h3>
+          <p>Enter the quote number and amount, attach the PDF, and the job moves to "Quote sent". From that moment the follow-up sequence is scheduled for you.</p>
+          <ul><li>Open quotes add up at the top, so you see the rand value waiting on a reply</li><li>Every quote shows how many days it's been quiet</li></ul>
+        </article>
+        <article class="scard" data-s="3">
+          <span class="tag">Automatic</span>
+          <h3>WhatsApp follow-ups that sound like you</h3>
+          <p>Three short, friendly check-ins over ten days, sent only in office hours. The moment the client replies, the sequence stops and the chat is yours.</p>
+          <ul><li>You write the wording once, and edit it anytime</li><li>A gentle last message invites a "no thanks" too, so the list stays honest</li><li>Pause or send any message early with one tap</li></ul>
+        </article>
+        <article class="scard" data-s="4">
+          <span class="tag">Automatic</span>
+          <h3>Installed, then the review request</h3>
+          <p>Mark the job won and set the install date. The day after the install, the customer gets a thank-you with your Google review link, while the new gate still feels new.</p>
+          <ul><li>Uses your real review link, so it opens straight on your listing</li><li>Every won job is tracked, so no happy customer gets forgotten</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sequence">
+  <div class="wrap">
+    <div class="kicker">The follow-up sequence</div>
+    <h2>What your customer actually receives.</h2>
+    <p class="sub">Tap a step to see the message on the phone. Every message and delay can be changed in the dashboard. Sent from your own WhatsApp Business number, during your office hours.</p>
+    <div class="seq">
+      <div class="timeline" id="timeline"></div>
+      <div class="phone" aria-label="WhatsApp preview">
+        <div class="scr">
+          <div class="wahead"><div class="av">PG</div><div><b>Paul's Gates</b><small>Business account</small></div></div>
+          <div class="chat" id="phonechat"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <div class="kicker">Your website</div>
+    <h2>Works with the site you already have.</h2>
+    <p class="sub">paulsgates.co.za already has a contact form and a WhatsApp button. We connect them to this system rather than replace anything.</p>
+    <div class="fit">
+      <div class="fitcard main">
+        <span class="badge2">Recommended</span>
+        <h3>Plug into paulsgates.co.za</h3>
+        <p>Your current form and the new "Plan my job" planner both feed the same pipeline. Your web designer adds one button, and we handle the rest.</p>
+        <div class="flow"><span>Website form</span><i>→</i><span>Plan my job</span><i>→</i><span>Your WhatsApp</span><i>→</i><span>Pipeline</span><i>→</i><span>Follow-ups</span></div>
+      </div>
+      <div class="fitcard">
+        <span class="badge2">Optional</span>
+        <h3>Or a new site built around it</h3>
+        <p>If you'd ever want the planner, your project gallery and the quote flow designed as one experience, we can build that too. It's an option, not part of this.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="kicker">Try both sides</div>
+    <h2>Plan a job as a customer, then watch it land in your dashboard.</h2>
+    <div class="ctas">
+      <button class="btn g" data-open-planner>Plan a sample job</button>
+      <a class="btn o" href="dashboard.html">Open the owner dashboard</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>A free sample by ISO Ltd</b>, Johannesburg, for Security Solutions by Paul's Gates.</div>
+    <div>Demo only. Customer names, jobs and amounts are sample data. Nothing is sent to anyone.</div>
+  </div>
+</footer>
+
+<!-- ============ PLAN MY JOB ============ -->
+<div class="qp" id="qp" role="dialog" aria-modal="true" aria-labelledby="qpTitle">
+  <div class="scrim" data-close></div>
+  <div class="sheet" id="sheet">
+    <div class="hd">
+      <div class="t"><h3 id="qpTitle">Plan my job</h3><small id="qpSub">Step 1 of 4 · What do you need?</small></div>
+      <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="body" id="qbody">
+
+      <div class="step on" data-step="1">
+        <div class="q">What kind of property is it?</div>
+        <div class="seg" id="ptype"></div>
+        <div class="q">Tap the parts you'd like us to look at <span class="count" id="svcCount"></span></div>
+        <div class="map" id="map">
+          <svg viewBox="0 60 800 360" aria-hidden="true">
+            <defs>
+              <linearGradient id="roof" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a5550"/><stop offset="1" stop-color="#37413c"/></linearGradient>
+              <radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffe27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect x="0" y="380" width="800" height="40" fill="#cfd9d2"/>
+            <rect x="470" y="380" width="170" height="40" fill="#bcc7c0"/>
+            <!-- house -->
+            <polygon points="230,172 440,78 650,172" fill="url(#roof)"/>
+            <polygon points="471,94 556,131 556,152 471,115" fill="#1e3550" stroke="#5d7a99" stroke-width="1.2"/>
+            <path d="M499 106v22M527 118v22M471 104l85 37" stroke="#5d7a99" stroke-width="1"/>
+            <rect x="252" y="172" width="378" height="150" fill="#f1f3ef" stroke="#c6cec8"/>
+            <rect x="272" y="196" width="44" height="38" rx="2" fill="#a9c3d3" stroke="#8a9a90"/>
+            <rect x="402" y="196" width="44" height="38" rx="2" fill="#a9c3d3" stroke="#8a9a90"/>
+            <rect x="332" y="232" width="48" height="90" rx="2" fill="#5a4a3c"/>
+            <circle cx="371" cy="280" r="2.5" fill="#e6c77a"/>
+            <rect x="478" y="222" width="136" height="100" fill="#3c4641"/>
+            <path d="M478 242h136M478 262h136M478 282h136M478 302h136" stroke="#55605a" stroke-width="2"/>
+            <!-- camera -->
+            <rect x="606" y="180" width="18" height="10" rx="3" fill="#2b3330"/><path d="M624 185l10 4" stroke="#2b3330" stroke-width="5" stroke-linecap="round"/>
+            <!-- light & glow -->
+            <polygon points="40,292 -40,420 140,420" fill="url(#glow)"/>
+            <rect x="32" y="284" width="16" height="9" rx="2" fill="#2b3330"/>
+            <!-- wall segments -->
+            <g fill="#e2e6e1" stroke="#b9c2bb">
+              <rect x="8" y="300" width="292" height="80"/>
+              <rect x="352" y="300" width="118" height="80"/>
+              <rect x="640" y="300" width="152" height="80"/>
+            </g>
+            <path d="M8 314h292M352 314h118M640 314h152" stroke="#cbd2cc"/>
+            <!-- electric fence -->
+            <g stroke="#6f7a74" stroke-width="2">
+              <path d="M20 300v-20M80 300v-20M140 300v-20M200 300v-20M260 300v-20M364 300v-20M424 300v-20"/>
+            </g>
+            <g stroke="#9aa59f" stroke-width="1"><path d="M14 284h288M14 290h288M14 296h288M356 284h114M356 290h114M356 296h114"/></g>
+            <!-- palisade on right -->
+            <g fill="#47514c"><path d="M648 300V282l4-6 4 6v18zM664 300V282l4-6 4 6v18zM680 300V282l4-6 4 6v18zM696 300V282l4-6 4 6v18zM712 300V282l4-6 4 6v18zM728 300V282l4-6 4 6v18zM744 300V282l4-6 4 6v18zM760 300V282l4-6 4 6v18zM776 300V282l4-6 4 6v18z"/></g>
+            <!-- pedestrian gate -->
+            <rect x="300" y="300" width="52" height="80" fill="none" stroke="#2f3833" stroke-width="4"/>
+            <path d="M310 300v80M320 300v80M330 300v80M340 300v80" stroke="#2f3833" stroke-width="3"/>
+            <rect x="356" y="322" width="13" height="20" rx="2" fill="#2b3330"/><circle cx="362.5" cy="329" r="3" fill="#7fdc9c"/>
+            <!-- driveway sliding gate -->
+            <rect x="470" y="300" width="170" height="80" fill="none" stroke="#2f3833" stroke-width="5"/>
+            <path d="M482 300v80M494 300v80M506 300v80M518 300v80M530 300v80M542 300v80M554 300v80M566 300v80M578 300v80M590 300v80M602 300v80M614 300v80M626 300v80" stroke="#2f3833" stroke-width="4"/>
+            <rect x="618" y="384" width="26" height="18" rx="3" fill="#2b3330"/><circle cx="638" cy="390" r="2.5" fill="#f2c230"/>
+          </svg>
+          <div id="hotspots"></div>
+        </div>
+        <div class="maphint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>Or pick from the list. Choose as many as you need.</div>
+        <div class="seg" id="svcs"></div>
+        <div class="other" id="otherBox"><input class="in" id="otherTxt" placeholder="Tell us what you need"></div>
+        <div class="err" id="e1"></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 8v4m0 4h.01"/></svg><span>Rough sizes are fine. We look before we quote and measure everything on the site visit.</span></div>
+        <div id="measures"></div>
+        <div class="fld"><label>Photos <small>(optional, up to 4: the gate, the wall, the problem spot)</small></label>
+          <div class="drop" id="drop" tabindex="0" role="button"><b>Add photos</b><small>Tap to choose or drop them here</small></div>
+          <input type="file" id="file" accept="image/*" multiple hidden>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <div class="fld"><label for="notes">Anything else we should know? <small>(optional)</small></label><textarea class="in" id="notes" placeholder="e.g. The gate stops short of closing at night"></textarea></div>
+        <div class="err" id="e2"></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="q">Which area are you in?</div>
+        <div class="seg" id="areas"></div>
+        <div class="other" id="areaOther"><input class="in" id="areaTxt" placeholder="Your suburb"></div>
+        <div class="fld"><label for="street">Street address <small>(optional, helps us plan the visit)</small></label><input class="in" id="street" autocomplete="street-address" placeholder="e.g. 12 Example Road"></div>
+        <div class="q">How soon do you need it?</div>
+        <div class="seg" id="urg"></div>
+        <div class="q">When suits you for a site visit?</div>
+        <div class="days" id="days"></div>
+        <div class="seg" id="slot"></div>
+        <div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 8v4m0 4h.01"/></svg><span>This is a preference. We'll WhatsApp you to confirm the exact time. A skeleton staff works through December.</span></div>
+        <div class="err" id="e3"></div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="grid2">
+          <div class="fld"><label for="nm">Your name</label><input class="in" id="nm" autocomplete="name" placeholder="First and last name"></div>
+          <div class="fld"><label for="ph">Mobile number</label><input class="in" id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 082 123 4567"></div>
+        </div>
+        <div class="fld"><label for="em">Email <small>(optional)</small></label><input class="in" id="em" type="email" autocomplete="email" placeholder="you@example.co.za"></div>
+        <div class="q">How should we reply?</div>
+        <div class="seg" id="reply"></div>
+        <p style="font-size:12.5px;color:var(--pmute)">We use your details only to answer your enquiry.</p>
+        <div class="err" id="e4"></div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="done">
+          <div>
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h3 id="doneTitle">Thanks, we've got it.</h3>
+            <div class="ref" id="doneRef"></div>
+            <ul class="next">
+              <li><b>1</b><span>You get a WhatsApp right away with your reference number.</span></li>
+              <li><b>2</b><span>We WhatsApp you during office hours to confirm your site visit.</span></li>
+              <li><b>3</b><span>A consultant walks the property, then you get a written quotation. Nothing starts until you approve it.</span></li>
+            </ul>
+            <div class="info" style="margin-top:20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 8v4m0 4h.01"/></svg><span><b>Sample:</b> nothing was sent. The office WhatsApp preview shows the ping you'd get. Open the dashboard to see this enquiry waiting at the top of your pipeline.</span></div>
+          </div>
+          <div class="mini">
+            <div class="scr">
+              <div class="wahead"><i></i><b>Paul's Gates · office</b></div>
+              <div class="lab">Office WhatsApp, just now</div>
+              <div class="chat" id="officeMsg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="ft" id="ft">
+      <span class="sp" id="ftNote">Takes about a minute</span>
+      <button class="pbtn o" id="back" hidden>Back</button>
+      <button class="pbtn g" id="nextBtn">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---- intro + headline ---- */
+const h1=$('#h1');
+h1.innerHTML=h1.innerHTML.replace(/(<em>)|(<\/em>)|([^\s<>]+)/g,(m,a,b,w)=>a||b?m:`<span class="w"><span>${w}</span></span>`);
+$$('#h1 .w span').forEach((s,i)=>s.style.transitionDelay=(0.55+i*0.06)+'s');
+const intro=$('#intro');
+setTimeout(()=>{intro.classList.add('open');document.body.classList.add('ready')},RM?0:650);
+setTimeout(()=>{intro.classList.add('gone');document.body.classList.add('settled')},RM?50:2300);
+
+/* ---- hero gate slides with scroll ---- */
+const gate=$('#heroGate');
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=Math.min(scrollY/innerHeight,1);
+    gate.style.transform=`translateX(${-y*55}%)`;
+    fillStatement();stageSpy();
+    ticking=false;
+  });
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---- live feed ---- */
+const IC={
+ wa:['#25d366','<path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12z"/>'],
+ cal:['#f2c230','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>'],
+ doc:['#7fb4ff','<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'],
+ bell:['#2fb35a','<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'],
+ star:['#f2c230','<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'],
+ won:['#2fb35a','<path d="M5 12.5l4.5 4.5L19 7.5"/>']
+};
+const EVENTS=[
+ ['star','Review request sent','The day after a garage door install'],
+ ['won','Job won · Estate boom gate','Install booked for 14 Jan'],
+ ['wa','Client replied','"Can the gate be done in charcoal?" · follow-ups paused'],
+ ['bell','Day 2 follow-up sent automatically','To a Midrand client · CCTV, 6 cameras'],
+ ['doc','Quote Q-1187 sent','Electric fencing, 80 m · R 24 600'],
+ ['cal','Site visit booked','Thu 10:00 · Sandton · Graham'],
+ ['wa','New enquiry · Sliding gate and motor','Fourways · 4.5 m opening · 3 photos'],
+ ['bell','Auto-reply sent','"Thanks for your enquiry, ref PG-2412…"']
+];
+const stream=$('#stream');let ei=0;
+function pushEv(){
+  const [k,t,s]=EVENTS[ei%EVENTS.length];ei++;
+  const d=document.createElement('div');d.className='ev';
+  d.innerHTML=`<span class="ic" style="background:${IC[k][0]}22;color:${IC[k][0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k][1]}</svg></span><div><h5>${t}</h5><p>${s}</p></div>`;
+  stream.prepend(d);
+  while(stream.children.length>6)stream.lastChild.remove();
+}
+for(let i=0;i<4;i++)pushEv();
+setInterval(pushEv,RM?6000:2600);
+
+/* ---- statement fill ---- */
+const st=$('#statement');
+st.innerHTML=st.innerHTML.replace(/<span class="hl">(.*?)<\/span>|([^\s<>]+)/g,(m,hl,w)=>hl?hl.split(' ').map(x=>`<span class="hl">${x}</span>`).join(' '):`<span>${w}</span>`);
+const words=$$('#statement span');
+function fillStatement(){
+  const r=st.getBoundingClientRect();
+  const p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+  const n=Math.round(p*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',i<n));
+}
+
+/* ---- stage list spy ---- */
+const sBtns=$$('#stagelist button'),cards=$$('#stagecards .scard');
+sBtns.forEach(b=>b.onclick=()=>cards[b.dataset.s].scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}));
+function stageSpy(){
+  let a=0;cards.forEach((c,i)=>{if(c.getBoundingClientRect().top<innerHeight*.55)a=i});
+  sBtns.forEach((b,i)=>b.classList.toggle('on',i===a));
+  $('#stagebar').style.width=((a+1)/5*100)+'%';
+}
+
+/* ---- sequence + phone ---- */
+const REVIEW='https://g.page/r/CbP3FWzi5YbgEBM/review';
+const SEQ=[
+ ['Straight away','Enquiry received','Instant reply so the customer knows it arrived.',[['out','Hi Thandi, thanks for your enquiry (ref PG-2412). We\'ve got your photos and sizes for the sliding gate. We\'ll WhatsApp you during office hours to set up a site visit.','10:12']]],
+ ['Day before visit','Visit reminder','Nobody waits at an empty gate.',[['out','Hi Thandi, a reminder that we\'ll see you tomorrow (Thu) at 10:00 in Fourways for your sliding gate site visit. Reply here if the time doesn\'t suit anymore.','14:00']]],
+ ['Day 0','Quote sent','The quote goes out and the clock starts.',[['out','Hi Thandi, your quotation Q-1187 for the sliding gate and motor is attached. Any questions at all, just reply here and we\'ll help.','11:30'],['sys','Q-1187.pdf · 2 pages']]],
+ ['Day 2','First check-in','Short and helpful, not pushy.',[['out','Hi Thandi, just checking the quote for your sliding gate came through okay. Happy to go through any part of it, or adjust the design if something isn\'t quite right.','09:00']]],
+ ['Day 5','Offer to meet','Graham is always available to meet.',[['out','Hi Thandi, a quick one on your sliding gate quote. If it helps, we can come past again to go over the options in person. Should we pencil in a time?','09:00']]],
+ ['Day 10','Last, honest nudge','Gets a yes, or a clear no.',[['out','Hi Thandi, we\'ll keep your quote open, so just reply whenever you\'re ready. And if you\'ve decided to go another way, no stress at all, a quick "no thanks" helps us too.','09:00'],['in','Sorry, December got busy! Let\'s go ahead. Can you do mid-January?','09:41'],['sys','Client replied · follow-ups stopped']]],
+ ['Day after install','Review request','While the new gate still feels new.',[['out','Hi Thandi, thanks for choosing Paul\'s Gates for your new sliding gate. If you\'re happy with the work, a quick Google review helps other people in Fourways find us: '+REVIEW,'10:00']]]
+];
+const tl=$('#timeline'),pc=$('#phonechat');
+SEQ.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='tstep'+(i===0?' on':'');
+  b.innerHTML=`<span class="when">${s[0]}</span><div><h4>${s[1]}</h4><p>${s[2]}</p></div>`;
+  b.onclick=()=>showSeq(i);tl.appendChild(b);
+});
+function bubble(m){
+  if(m[0]==='sys')return `<div class="bub sys">${esc(m[1])}</div>`;
+  const txt=esc(m[1]).replace(/(https:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return `<div class="bub ${m[0]}">${txt}<span class="t">${m[2]||''}${m[0]==='out'?' ✓✓':''}</span></div>`;
+}
+function showSeq(i){
+  $$('.tstep').forEach((b,j)=>b.classList.toggle('on',j===i));
+  let h='';for(let j=0;j<=i;j++){h+=`<div class="bub sys">${SEQ[j][0]}</div>`+SEQ[j][3].map(bubble).join('')}
+  pc.innerHTML=h;pc.scrollTop=pc.scrollHeight;
+}
+showSeq(0);
+
+/* =========== PLAN MY JOB =========== */
+const SERVICES=['Access control','Boom gates and turnstiles','Intercom systems','CCTV','Alarm systems','Security lighting','Electric fencing','Anti-climb and palisade fencing','Gate automation','Gates','Garage doors','Garage door automation','Roller shutters','Custom steelwork','Repairs and service','Solar'];
+const ZONES=[
+ {x:555,y:340,n:'Driveway gate',p:'New gates from the factory, or automate the one you have.',s:['Gates','Gate automation','Repairs and service']},
+ {x:150,y:290,n:'Top of the wall',p:'Electric fencing on top of the wall or freestanding.',s:['Electric fencing']},
+ {x:326,y:336,n:'Pedestrian gate',p:'See who\'s there before you open, from anywhere.',s:['Intercom systems','Access control']},
+ {x:546,y:258,n:'Garage',p:'Doors, motors with battery backup and roller shutters.',s:['Garage doors','Garage door automation','Roller shutters']},
+ {x:615,y:166,n:'Cameras',p:'Watch more than the walls, live on your phone.',s:['CCTV']},
+ {x:356,y:212,n:'Inside the house',p:'Alarms that name the zone, with pet-friendly sensors.',s:['Alarm systems']},
+ {x:42,y:258,n:'The dark corner',p:'Light the spot nobody can see after nightfall.',s:['Security lighting']},
+ {x:514,y:108,n:'Roof',p:'Solar and backup so the gate and alarm keep going.',s:['Solar']},
+ {x:716,y:330,n:'Boundary fence',p:'Anti-climb mesh and palisade fencing.',s:['Anti-climb and palisade fencing']}
+];
+const AREAS=['Randburg','Fourways','Sandton','Midrand','Waterfall','Centurion','Roodepoort','Krugersdorp','Bedfordview','Edenvale','West Rand','Other'];
+const S={step:1,ptype:'Home',svcs:new Set(),notSure:false,other:false,area:'',urg:'',day:null,slot:'Morning',reply:'WhatsApp',photos:[],m:{gw:4.5,gt:'Sliding',ga:'New gate',fl:60,fm:'On top of a wall',cams:4,gd:1,gs:'Double',lanes:1,solar:2500,rep:''}};
+const CHECK='<span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+
+function single(el,list,key,cb){
+  el.innerHTML=list.map(v=>`<button class="opt${S[key]===v?' on':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;S[key]=b.dataset.v;$$('#'+el.id+' .opt').forEach(o=>o.classList.toggle('on',o===b));cb&&cb()};
+}
+single($('#ptype'),['Home','Complex or estate','Business','Farm or smallholding'],'ptype');
+single($('#urg'),['Something\'s broken now','In the next month','Planning ahead'],'urg');
+single($('#slot'),['Morning','Afternoon'],'slot');
+single($('#reply'),['WhatsApp','Phone call'],'reply');
+single($('#areas'),AREAS,'area',()=>{const o=S.area==='Other';$('#areaOther').classList.toggle('show',o);if(o)$('#areaTxt').focus()});
+
+function renderSvcs(){
+  const all=[...SERVICES,'Not sure, help me plan','Other'];
+  $('#svcs').innerHTML=all.map(v=>{const on=v==='Other'?S.other:v.startsWith('Not sure')?S.notSure:S.svcs.has(v);return `<button class="opt${on?' on':''}" data-v="${esc(v)}">${CHECK}${esc(v)}</button>`}).join('');
+  const n=S.svcs.size+(S.other?1:0);
+  $('#svcCount').textContent=S.notSure?'· help me plan':n?`· ${n} selected`:'';
+  $$('.hs').forEach((h,i)=>h.classList.toggle('on',ZONES[i].s.some(s=>S.svcs.has(s))));
+  $('#otherBox').classList.toggle('show',S.other);
+}
+function toggleSvc(v){
+  if(v.startsWith('Not sure')){S.notSure=!S.notSure;if(S.notSure){S.svcs.clear();S.other=false}}
+  else if(v==='Other'){S.other=!S.other;if(S.other){S.notSure=false;setTimeout(()=>$('#otherTxt').focus(),30)}}
+  else{S.svcs.has(v)?S.svcs.delete(v):S.svcs.add(v);S.notSure=false}
+  renderSvcs();
+}
+$('#svcs').onclick=e=>{const b=e.target.closest('.opt');if(b)toggleSvc(b.dataset.v)};
+
+/* hotspots */
+const hsWrap=$('#hotspots');
+ZONES.forEach((z,i)=>{
+  const b=document.createElement('button');b.className='hs';b.textContent=i+1;b.type='button';
+  b.style.left=(z.x/800*100)+'%';b.style.top=((z.y-60)/360*100)+'%';b.setAttribute('aria-label',z.n);
+  b.onclick=e=>{e.stopPropagation();openPop(i,b)};hsWrap.appendChild(b);
+});
+let popEl=null;
+function closePop(){popEl&&popEl.remove();popEl=null}
+function openPop(i,b){
+  closePop();const z=ZONES[i],map=$('#map');
+  popEl=document.createElement('div');popEl.className='pop';
+  popEl.innerHTML=`<h5>${z.n}</h5><p>${z.p}</p>`+z.s.map(s=>`<button class="opt${S.svcs.has(s)?' on':''}" data-v="${s}">${CHECK}${s}</button>`).join('');
+  popEl.onclick=e=>{e.stopPropagation();const o=e.target.closest('.opt');if(!o)return;toggleSvc(o.dataset.v);o.classList.toggle('on',S.svcs.has(o.dataset.v))};
+  map.appendChild(popEl);
+  const mw=map.clientWidth,mh=map.clientHeight,pw=popEl.offsetWidth,ph=popEl.offsetHeight;
+  let x=b.offsetLeft+20,y=b.offsetTop-ph/2;
+  if(x+pw>mw-8)x=b.offsetLeft-pw-20;
+  if(x<8)x=Math.max(8,(mw-pw)/2);
+  y=Math.max(8,Math.min(y,mh-ph-8));
+  if(ph>mh-16){y=8}
+  popEl.style.left=x+'px';popEl.style.top=y+'px';
+}
+document.addEventListener('click',e=>{if(popEl&&!e.target.closest('.pop'))closePop()});
+
+/* measurements */
+function measures(){
+  const has=s=>S.svcs.has(s);let h='';
+  if(has('Gates')||has('Gate automation'))h+=`<div class="meas"><h5><i></i>Driveway gate</h5>
+    <div class="fld"><label>Opening width</label><div class="range"><input type="range" min="1" max="12" step=".5" value="${S.m.gw}" data-m="gw"><output id="gwo">${S.m.gw.toFixed(1)} m</output></div>
+    <div class="gw"><div class="g" id="gwv"></div><span class="lbl">roughly to scale</span></div></div>
+    <div class="q" style="font-size:14px">Type of gate</div><div class="seg" data-ms="gt">${['Sliding','Swing','Not sure'].map(v=>`<button class="opt${S.m.gt===v?' on':''}" data-v="${v}">${v}</button>`).join('')}</div>
+    ${has('Gate automation')?`<div class="q" style="font-size:14px">Is there a gate already?</div><div class="seg" data-ms="ga">${['New gate','Automate my existing gate'].map(v=>`<button class="opt${S.m.ga===v?' on':''}" data-v="${v}">${v}</button>`).join('')}</div>`:''}</div>`;
+  if(has('Electric fencing')||has('Anti-climb and palisade fencing'))h+=`<div class="meas"><h5><i></i>Boundary</h5>
+    <div class="fld"><label>Rough length to cover</label><div class="range"><input type="range" min="10" max="400" step="5" value="${S.m.fl}" data-m="fl"><output id="flo">${S.m.fl} m</output></div></div>
+    ${has('Electric fencing')?`<div class="seg" data-ms="fm">${['On top of a wall','Freestanding'].map(v=>`<button class="opt${S.m.fm===v?' on':''}" data-v="${v}">${v}</button>`).join('')}</div>`:''}</div>`;
+  if(has('CCTV'))h+=`<div class="meas"><h5><i></i>Cameras</h5><div class="fld"><label>About how many cameras?</label><div class="stepper" data-st="cams"><button type="button" data-d="-1">−</button><span>${S.m.cams}</span><button type="button" data-d="1">+</button></div></div></div>`;
+  if(has('Garage doors')||has('Garage door automation')||has('Roller shutters'))h+=`<div class="meas"><h5><i></i>Garage</h5><div class="fld"><label>How many doors?</label><div class="stepper" data-st="gd"><button type="button" data-d="-1">−</button><span>${S.m.gd}</span><button type="button" data-d="1">+</button></div></div><div class="seg" data-ms="gs">${['Single','Double','Mixed'].map(v=>`<button class="opt${S.m.gs===v?' on':''}" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  if(has('Boom gates and turnstiles'))h+=`<div class="meas"><h5><i></i>Entrance</h5><div class="fld"><label>How many lanes?</label><div class="stepper" data-st="lanes"><button type="button" data-d="-1">−</button><span>${S.m.lanes}</span><button type="button" data-d="1">+</button></div></div></div>`;
+  if(has('Solar'))h+=`<div class="meas"><h5><i></i>Solar</h5><div class="fld"><label>Roughly what do you spend on electricity a month?</label><div class="range"><input type="range" min="500" max="15000" step="250" value="${S.m.solar}" data-m="solar"><output id="solaro">R ${S.m.solar.toLocaleString('en-ZA')}</output></div></div></div>`;
+  if(has('Repairs and service'))h+=`<div class="meas"><h5><i></i>Repair</h5><div class="fld"><label for="rep">What's going wrong?</label><textarea class="in" id="rep" data-mt="rep" placeholder="e.g. Motor clicks but the gate won't move after the storm">${esc(S.m.rep)}</textarea></div></div>`;
+  if(!h)h=`<div class="meas"><h5><i></i>${S.notSure?'Let\'s plan it together':'Your job'}</h5><p style="font-size:14px;color:var(--pmute)">${S.notSure?'No problem. A consultant walks your whole property, from the gate to the far corner of the back wall, and suggests what would help most. Photos of the front and the boundary are a great start.':'Add a few photos and a short note, and we\'ll take it from there.'}</p></div>`;
+  $('#measures').innerHTML=h;gwDraw();
+}
+function gwDraw(){const g=$('#gwv');if(g)g.style.width=`calc(${S.m.gw/12*100}% - 16px)`}
+$('#measures').addEventListener('input',e=>{
+  const k=e.target.dataset.m,t=e.target.dataset.mt;
+  if(k){S.m[k]=+e.target.value;const o=$('#'+k+'o');if(o)o.textContent=k==='gw'?S.m.gw.toFixed(1)+' m':k==='fl'?S.m.fl+' m':'R '+S.m.solar.toLocaleString('en-ZA');gwDraw()}
+  if(t)S.m[t]=e.target.value;
+});
+$('#measures').addEventListener('click',e=>{
+  const o=e.target.closest('.opt'),sg=e.target.closest('[data-ms]'),st=e.target.closest('[data-st]');
+  if(o&&sg){S.m[sg.dataset.ms]=o.dataset.v;sg.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o))}
+  if(st&&e.target.dataset.d){const k=st.dataset.st,max={cams:32,gd:4,lanes:6}[k];S.m[k]=Math.max(1,Math.min(max,S.m[k]+ +e.target.dataset.d));st.querySelector('span').textContent=S.m[k]}
+});
+
+/* photos: downscale for storage */
+const drop=$('#drop'),file=$('#file');
+drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();file.click()}};
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+file.onchange=()=>{addFiles(file.files);file.value=''};
+function addFiles(fs){
+  [...fs].filter(f=>f.type.startsWith('image/')).slice(0,4-S.photos.length).forEach(f=>{
+    const img=new Image(),url=URL.createObjectURL(f);
+    img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,360/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.photos.push(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(url);thumbs()};
+    img.src=url;
+  });
+  if(S.photos.length+fs.length>4)toast('Up to 4 photos');
+}
+function thumbs(){$('#thumbs').innerHTML=S.photos.map((p,i)=>`<div><img src="${p}" alt="Your photo ${i+1}"><button type="button" data-i="${i}" aria-label="Remove photo">×</button></div>`).join('')}
+$('#thumbs').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){S.photos.splice(+i,1);thumbs()}};
+
+/* days: next 10 weekdays */
+function renderDays(){
+  const out=[],d=new Date();d.setHours(0,0,0,0);
+  while(out.length<10){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)out.push(new Date(d))}
+  if(!S.day)S.day=out[0].toISOString();
+  $('#days').innerHTML=out.map(x=>`<button class="day${x.toISOString()===S.day?' on':''}" data-d="${x.toISOString()}"><small>${x.toLocaleDateString('en-ZA',{weekday:'short'})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString('en-ZA',{month:'short'})}</small></button>`).join('');
+}
+$('#days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;S.day=b.dataset.d;$$('.day').forEach(x=>x.classList.toggle('on',x===b))};
+
+/* steps */
+const TITLES=['What do you need?','Sizes and photos','Where and when','Your details','Sent'];
+function go(n){
+  S.step=n;
+  $$('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
+  $$('#prog i').forEach((p,i)=>p.classList.toggle('on',i<Math.min(n,4)));
+  $('#qpSub').textContent=n<5?`Step ${n} of 4 · ${TITLES[n-1]}`:'Enquiry sent (sample)';
+  $('#back').hidden=n===1||n===5;
+  $('#nextBtn').textContent=n===4?'Send my enquiry':n===5?'Open the owner dashboard':'Continue';
+  $('#ftNote').textContent=n===5?'Sample: nothing was sent':'Takes about a minute';
+  if(n===2)measures();if(n===3)renderDays();
+  $('#qbody').scrollTop=0;
+}
+function fail(id,msg){const e=$(id);e.textContent=msg;const s=$('#sheet');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+function valid(n){
+  $$('.err').forEach(e=>e.textContent='');
+  if(n===1){if(!S.svcs.size&&!S.notSure&&!S.other)return fail('#e1','Choose at least one option, or "Not sure, help me plan".'),false;
+    if(S.other&&!$('#otherTxt').value.trim())return fail('#e1','Tell us what "Other" is, in a few words.'),$('#otherTxt').focus(),false}
+  if(n===3){if(!S.area)return fail('#e3','Choose your area so we can plan the visit.'),false;
+    if(S.area==='Other'&&!$('#areaTxt').value.trim())return fail('#e3','Type your suburb.'),$('#areaTxt').focus(),false;
+    if(!S.urg)return fail('#e3','Let us know how soon you need it.'),false}
+  if(n===4){if($('#nm').value.trim().length<2)return fail('#e4','Please add your name.'),$('#nm').focus(),false;
+    const p=$('#ph').value.replace(/\D/g,'').replace(/^27/,'0');if(!/^0\d{9}$/.test(p))return fail('#e4','Please check your mobile number (10 digits).'),$('#ph').focus(),false}
+  return true;
+}
+$('#sheet').addEventListener('click',e=>{if(e.target.closest('.opt,.hs'))$$('.err').forEach(x=>x.textContent='')});
+$('#sheet').addEventListener('input',()=>$$('.err').forEach(x=>x.textContent=''));
+$('#nextBtn').onclick=()=>{
+  if(S.step===5){location.href='dashboard.html?new=1';return}
+  if(!valid(S.step))return;
+  if(S.step===4)return submit();
+  go(S.step+1);
+};
+$('#back').onclick=()=>go(S.step-1);
+
+function summary(){
+  const svc=S.notSure?['Not sure, help me plan']:[...S.svcs];if(S.other)svc.push('Other: '+$('#otherTxt').value.trim());
+  const m=[],has=s=>S.svcs.has(s);
+  if(has('Gates')||has('Gate automation'))m.push(`Gate ${S.m.gw.toFixed(1)} m, ${S.m.gt.toLowerCase()}${has('Gate automation')?', '+S.m.ga.toLowerCase():''}`);
+  if(has('Electric fencing')||has('Anti-climb and palisade fencing'))m.push(`Boundary about ${S.m.fl} m${has('Electric fencing')?', '+S.m.fm.toLowerCase():''}`);
+  if(has('CCTV'))m.push(`${S.m.cams} camera${S.m.cams>1?'s':''}`);
+  if(has('Garage doors')||has('Garage door automation')||has('Roller shutters'))m.push(`${S.m.gd} garage door${S.m.gd>1?'s':''} (${S.m.gs.toLowerCase()})`);
+  if(has('Boom gates and turnstiles'))m.push(`${S.m.lanes} lane${S.m.lanes>1?'s':''}`);
+  if(has('Solar'))m.push(`Electricity about R ${S.m.solar.toLocaleString('en-ZA')} a month`);
+  if(has('Repairs and service')&&S.m.rep.trim())m.push('Repair: '+S.m.rep.trim());
+  return {svc,m};
+}
+function submit(){
+  const {svc,m}=summary(),now=new Date();
+  const ref='PG-'+String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900);
+  const area=S.area==='Other'?$('#areaTxt').value.trim():S.area;
+  const name=$('#nm').value.trim();
+  const day=new Date(S.day);
+  const lead={id:'w'+Date.now(),ref,name,phone:$('#ph').value.trim(),email:$('#em').value.trim(),suburb:area,street:$('#street').value.trim(),ptype:S.ptype,services:svc,measures:m,notes:$('#notes').value.trim(),urgency:S.urg,pref:{day:S.day,slot:S.slot},reply:S.reply,photos:S.photos.slice(),createdAt:now.toISOString(),source:'Plan my job'};
+  const inbox=store.get('pg_inbox',[]);inbox.push(lead);
+  if(!store.set('pg_inbox',inbox)){lead.photos=[];inbox[inbox.length-1]=lead;store.set('pg_inbox',inbox)}
+  $('#doneTitle').textContent=`Thanks ${name.split(' ')[0]}, we've got it.`;
+  $('#doneRef').textContent='Reference '+ref;
+  const msg=`🔔 New enquiry ${ref}\n${name} · ${area}${S.ptype!=='Home'?' · '+S.ptype:''}\n${svc.join(', ')}${m.length?'\n'+m.join(' · '):''}\n${S.urg}\nVisit: ${day.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short'})}, ${S.slot.toLowerCase()}\n${S.photos.length?S.photos.length+' photo'+(S.photos.length>1?'s':'')+' · ':''}Reply by ${S.reply}`;
+  $('#officeMsg').innerHTML=`<div class="bub in" style="white-space:pre-line">${esc(msg)}<span class="t">${now.toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'})}</span></div>`;
+  go(5);
+}
+
+/* open / close */
+const qp=$('#qp');let lastFocus=null;
+function openPlanner(pre){
+  lastFocus=document.activeElement;
+  Object.assign(S,{step:1,svcs:new Set(pre?[pre]:[]),notSure:false,other:false,area:'',urg:'',day:null,photos:[]});
+  ['otherTxt','areaTxt','street','notes','nm','ph','em'].forEach(id=>$('#'+id).value='');
+  single($('#areas'),AREAS,'area',()=>{const o=S.area==='Other';$('#areaOther').classList.toggle('show',o);if(o)$('#areaTxt').focus()});
+  single($('#urg'),['Something\'s broken now','In the next month','Planning ahead'],'urg');
+  $('#areaOther').classList.remove('show');thumbs();renderSvcs();go(1);
+  qp.classList.add('show');document.body.style.overflow='hidden';
+  setTimeout(()=>$('#ptype .opt').focus(),50);
+}
+function closePlanner(){qp.classList.remove('show');document.body.style.overflow='';closePop();lastFocus&&lastFocus.focus()}
+$$('[data-open-planner]').forEach(b=>b.onclick=()=>openPlanner());
+qp.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closePlanner()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&qp.classList.contains('show')){popEl?closePop():closePlanner()}});
+renderSvcs();
+if(/[?&]plan/.test(location.search))setTimeout(()=>openPlanner(),RM?0:1400);
+onScroll();
+})();
+</script>
+</body>
+</html>
